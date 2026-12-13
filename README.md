@@ -76,6 +76,25 @@ calculator_tests/
    python -m unittest discover -s tests
    ```
 
+## Реализация Simple Calculator
+
+Для лабораторной выбран **Simple Calculator**. Код организован по паттерну Page Object Model:
+
+- `pages/calculator_page.py` хранит локаторы и инкапсулирует действия с калькулятором;
+- `tests/test_calculator.py` содержит независимые UI-сценарии на `unittest`;
+- `requirements.txt` фиксирует зависимость Selenium.
+
+Тесты проверяют сложение, вычитание (включая отрицательный результат), умножение, деление, нулевые значения и деление на ноль. Возведение в степень проверяется, если операция `**` доступна в текущей версии сайта (на разных версиях демонстрационного приложения список операций может отличаться).
+
+Запуск из корня проекта:
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+По умолчанию Chrome запускается в headless-режиме; для видимого окна задайте `HEADLESS=0` (Windows PowerShell: `$env:HEADLESS="0"`). Требуется установленный Google Chrome; Selenium Manager автоматически подбирает драйвер.
+
 ## 📚 Полезные ссылки
 
 - [Документация Selenium WebDriver](https://www.selenium.dev/documentation/)
