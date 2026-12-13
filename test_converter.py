@@ -34,7 +34,7 @@ class TestConverter(unittest.TestCase):
 
 
     def test_1(self):
-        self.assertEqual(Converter.do(0.1), 0)
+        self.assertEqual(Converter.do(-60), -2000)
 
 
 if __name__ == "__main__":
